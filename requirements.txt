@@ -1,0 +1,6 @@
+EnergyFlow==1.4.0
+matplotlib==3.10.0
+numpy==2.4.6
+scikit-learn==1.6.1
+scipy==1.16.3
+torch==2.14.1+cu130
