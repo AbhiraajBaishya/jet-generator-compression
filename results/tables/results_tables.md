@@ -137,3 +137,144 @@ Values are mean +/- SE. Ratio = Pythia-trained loss / Herwig-trained loss. Ratio
 | F.0 | 0.0618 +/- 0.0006 | 0.0573 +/- 0.0006 | 0.752 +/- 0.002 | 0.771 +/- 0.003 |
 | F.2 | 0.0656 +/- 0.0006 | 0.0592 +/- 0.0005 | 0.717 +/- 0.003 | 0.741 +/- 0.002 |
 | F.4 | 0.0737 +/- 0.0012 | 0.0575 +/- 0.0012 | 0.590 +/- 0.008 | 0.684 +/- 0.010 |
+
+## Step 11: pre-registered confirmatory run (300,000 jets per generator, 6 independent splits)
+
+Mean +/- SE over splits. Test sets are the 45,000 held-out jets of each split. See `PREREGISTRATION.md`.
+
+AUC per split, as [[P-trained on test P, P-trained on test H], [H-trained on test P, H-trained on test H]]:
+
+| Split | P to P | P to H | H to P | H to H |
+|---|---|---|---|---|
+| 0 | 0.8898 | 0.8044 | 0.8744 | 0.8200 |
+| 1 | 0.8924 | 0.8111 | 0.8719 | 0.8225 |
+| 2 | 0.8885 | 0.8109 | 0.8713 | 0.8237 |
+| 3 | 0.8886 | 0.8030 | 0.8743 | 0.8216 |
+| 4 | 0.8916 | 0.8083 | 0.8712 | 0.8201 |
+| 5 | 0.8925 | 0.8110 | 0.8679 | 0.8209 |
+
+| Quantity | Value |
+|---|---|
+| Apparent drop (P-trained: test P minus test H) | +0.0824 +/- 0.0012 |
+| Test-sample effect (P to P minus H to H) | +0.0691 +/- 0.0011 |
+| Training mismatch on Herwig test (H to H minus P to H) | +0.0134 +/- 0.0013 |
+| Training mismatch on Pythia test (P to P minus H to P) | +0.0187 +/- 0.0016 |
+
+Pre-specified primary tests (Bonferroni alpha = 0.0125, 6 splits):
+
+| Test | Mean | 95% CI | p | Result |
+|---|---|---|---|---|
+| 1. Mismatch on Herwig test > 0 | +0.0134 | [+0.0100, +0.0167] | 0.0001 | significant |
+| 2. Mismatch on Pythia test > 0 | +0.0187 | [+0.0147, +0.0228] | 0.0000 | significant |
+| 3. Global 70%: P-trained loses more (Herwig test) | +0.0943 | [+0.0328, +0.1559] | 0.0055 | significant |
+| 4. Layer-wise 70%: any difference (Herwig test) | +0.0864 | [-0.1648, +0.3377] | 0.4170 | inconclusive (interval very wide) |
+
+Exploratory: AUC lost by pruning, paired by split (two-sided p). Ratio = P-trained loss / H-trained loss. At 0.8 sparsity both families are near chance and the ratio is not interpretable.
+
+| Scheme | Sparsity | Test | P-trained loss | H-trained loss | Ratio | Diff +/- SE | p |
+|---|---|---|---|---|---|---|---|
+| global | 0.4 | Pythia | 0.0040 | 0.0019 | 2.15 | +0.0022 +/- 0.0028 | 0.4804 |
+| global | 0.4 | Herwig | 0.0068 | 0.0011 | 5.98 | +0.0057 +/- 0.0023 | 0.0549 |
+| global | 0.5 | Pythia | 0.0116 | 0.0013 | 8.65 | +0.0102 +/- 0.0040 | 0.0509 |
+| global | 0.5 | Herwig | 0.0165 | 0.0031 | 5.32 | +0.0134 +/- 0.0042 | 0.0236 |
+| global | 0.6 | Pythia | 0.0436 | 0.0098 | 4.44 | +0.0338 +/- 0.0124 | 0.0414 |
+| global | 0.6 | Herwig | 0.0543 | 0.0104 | 5.23 | +0.0439 +/- 0.0111 | 0.0109 |
+| global | 0.7 | Pythia | 0.1313 | 0.0315 | 4.17 | +0.0998 +/- 0.0358 | 0.0385 |
+| global | 0.7 | Herwig | 0.1270 | 0.0326 | 3.89 | +0.0943 +/- 0.0239 | 0.0110 |
+| global | 0.8 | Pythia | 0.2628 | 0.3615 | 0.73 | -0.0987 +/- 0.0702 | 0.2187 |
+| global | 0.8 | Herwig | 0.2220 | 0.3203 | 0.69 | -0.0982 +/- 0.0561 | 0.1402 |
+| layer-wise | 0.4 | Pythia | 0.0152 | 0.0210 | 0.72 | -0.0058 +/- 0.0194 | 0.7766 |
+| layer-wise | 0.4 | Herwig | 0.0162 | 0.0161 | 1.00 | +0.0000 +/- 0.0111 | 0.9986 |
+| layer-wise | 0.5 | Pythia | 0.0488 | 0.0906 | 0.54 | -0.0418 +/- 0.0722 | 0.5876 |
+| layer-wise | 0.5 | Herwig | 0.0459 | 0.0702 | 0.65 | -0.0243 +/- 0.0528 | 0.6652 |
+| layer-wise | 0.6 | Pythia | 0.1008 | 0.1423 | 0.71 | -0.0415 +/- 0.0772 | 0.6141 |
+| layer-wise | 0.6 | Herwig | 0.0874 | 0.1134 | 0.77 | -0.0261 +/- 0.0579 | 0.6716 |
+| layer-wise | 0.7 | Pythia | 0.3227 | 0.2268 | 1.42 | +0.0959 +/- 0.1241 | 0.4743 |
+| layer-wise | 0.7 | Herwig | 0.2663 | 0.1799 | 1.48 | +0.0864 +/- 0.0977 | 0.4170 |
+| layer-wise | 0.8 | Pythia | 0.4149 | 0.3353 | 1.24 | +0.0796 +/- 0.1208 | 0.5393 |
+| layer-wise | 0.8 | Herwig | 0.3306 | 0.2800 | 1.18 | +0.0506 +/- 0.1053 | 0.6513 |
+
+## Step 12: exploratory round 2 (same 12 models and 6 splits as step 11)
+
+EXPLORATORY: models reused from the confirmatory run, no multiple-comparison correction, p-values are descriptive. Mean over 6 splits; difference is P-trained loss minus H-trained loss, paired by split (+/- SE, two-sided p).
+
+### A. Protected layer-wise pruning (first layer phi.0 and output layer F.4 not pruned; no retraining)
+
+| Per-layer fraction | Overall sparsity | Test | P-trained loss | H-trained loss | Ratio | Diff +/- SE | p |
+|---|---|---|---|---|---|---|---|
+| 0.3 | 0.30 | Pythia | 0.0006 | -0.0006 | n/a | +0.0013 +/- 0.0006 | 0.0853 |
+| 0.3 | 0.30 | Herwig | 0.0008 | 0.0002 | 5.63 | +0.0007 +/- 0.0006 | 0.3193 |
+| 0.4 | 0.40 | Pythia | 0.0037 | 0.0003 | 10.80 | +0.0033 +/- 0.0017 | 0.1037 |
+| 0.4 | 0.40 | Herwig | 0.0067 | 0.0014 | 4.75 | +0.0053 +/- 0.0021 | 0.0485 |
+| 0.5 | 0.49 | Pythia | 0.0119 | 0.0026 | 4.62 | +0.0093 +/- 0.0024 | 0.0126 |
+| 0.5 | 0.49 | Herwig | 0.0166 | 0.0052 | 3.22 | +0.0114 +/- 0.0026 | 0.0068 |
+| 0.6 | 0.59 | Pythia | 0.0368 | 0.0116 | 3.18 | +0.0252 +/- 0.0103 | 0.0587 |
+| 0.6 | 0.59 | Herwig | 0.0411 | 0.0139 | 2.95 | +0.0272 +/- 0.0083 | 0.0222 |
+
+### B1. Global pruning followed by 3 epochs of fine-tuning (masks fixed)
+
+(B0, the same models without fine-tuning, repeats the step 11 numbers at 0.5 to 0.8; at 0.9 sparsity the P-trained loss is 0.3664 (Pythia test) and 0.2844 (Herwig test), H-trained 0.3709 and 0.3204.)
+
+| Sparsity | Test | P-trained loss | H-trained loss | Ratio | Diff +/- SE | p |
+|---|---|---|---|---|---|---|
+| 0.5 | Pythia | -0.0018 | -0.0010 | n/a | -0.0008 +/- 0.0012 | 0.5361 |
+| 0.5 | Herwig | -0.0005 | -0.0014 | n/a | +0.0010 +/- 0.0009 | 0.3341 |
+| 0.7 | Pythia | 0.0060 | 0.0020 | 2.95 | +0.0040 +/- 0.0013 | 0.0268 |
+| 0.7 | Herwig | 0.0009 | 0.0030 | 0.31 | -0.0021 +/- 0.0010 | 0.0906 |
+| 0.8 | Pythia | 0.0141 | 0.0354 | 0.40 | -0.0213 +/- 0.0057 | 0.0130 |
+| 0.8 | Herwig | 0.0021 | 0.0271 | 0.08 | -0.0250 +/- 0.0035 | 0.0009 |
+| 0.9 | Pythia | 0.0974 | 0.3191 | 0.31 | -0.2217 +/- 0.0708 | 0.0259 |
+| 0.9 | Herwig | 0.0650 | 0.2757 | 0.24 | -0.2107 +/- 0.0597 | 0.0167 |
+
+### C. Weight scale and confidence
+
+| Layer | Mean abs weight, Pythia-trained | Mean abs weight, Herwig-trained | Difference (P minus H) |
+|---|---|---|---|
+| phi.0 | 0.3099 +/- 0.0056 | 0.3121 +/- 0.0045 | -0.0023 +/- 0.0045 |
+| phi.2 | 0.1353 +/- 0.0033 | 0.1331 +/- 0.0027 | +0.0021 +/- 0.0016 |
+| phi.4 | 0.1134 +/- 0.0016 | 0.1086 +/- 0.0017 | +0.0049 +/- 0.0011 |
+| F.0 | 0.0970 +/- 0.0016 | 0.0885 +/- 0.0014 | +0.0084 +/- 0.0011 |
+| F.2 | 0.0942 +/- 0.0008 | 0.0787 +/- 0.0019 | +0.0155 +/- 0.0020 |
+| F.4 | 0.0772 +/- 0.0021 | 0.0516 +/- 0.0020 | +0.0257 +/- 0.0023 |
+
+Mean absolute output logit (confidence):
+
+| Trained on | Test Pythia | Test Herwig |
+|---|---|---|
+| Pythia | 1.799 +/- 0.045 | 1.626 +/- 0.045 |
+| Herwig | 1.337 +/- 0.035 | 1.241 +/- 0.034 |
+
+## Step 13: structure of the globally pruned networks (no data; 6 splits per family; mean +/- SE)
+
+Exploratory. No model in either family has any layer completely pruned (0 of 6 at every level). The output layer F.4 has 128 weights, so its sparsity converts directly to the weights that remain.
+
+| Global sparsity | F.4 sparsity, Pythia-trained | F.4 sparsity, Herwig-trained | Approx. F.4 weights kept (P / H) | F.2 units with no inputs, P / H |
+|---|---|---|---|---|
+| 50% | 0.562 +/- 0.018 | 0.714 +/- 0.013 | 56 / 37 | 0.000 / 0.000 |
+| 70% | 0.820 +/- 0.012 | 0.883 +/- 0.011 | 23 / 15 | 0.048 / 0.023 |
+| 80% | 0.908 +/- 0.008 | 0.954 +/- 0.004 | 12 / 6 | 0.128 / 0.151 |
+| 90% | 0.969 +/- 0.006 | 0.987 +/- 0.002 | 4 / 2 | 0.212 / 0.306 |
+
+## Step 14: output-layer test, global pruning + 3 epochs fine-tuning (6 splits; EXPLORATORY)
+
+gap = H-trained loss minus P-trained loss. Prediction fixed in advance (Addendum 2): if the output-layer bottleneck is the cause, protecting F.4 from pruning shrinks the gap towards zero.
+
+| Sparsity | Test | Variant | P-trained loss | H-trained loss | Gap +/- SE | p |
+|---|---|---|---|---|---|---|
+| 0.8 | Pythia | all layers pruned | 0.0142 | 0.0355 | +0.0213 +/- 0.0057 | 0.0135 |
+| 0.8 | Pythia | F.4 protected | 0.0067 | 0.0002 | -0.0064 +/- 0.0008 | 0.0004 |
+| 0.8 | Herwig | all layers pruned | 0.0023 | 0.0271 | +0.0248 +/- 0.0035 | 0.0009 |
+| 0.8 | Herwig | F.4 protected | 0.0011 | 0.0031 | +0.0020 +/- 0.0012 | 0.1402 |
+| 0.9 | Pythia | all layers pruned | 0.1528 | 0.3200 | +0.1672 +/- 0.0768 | 0.0814 |
+| 0.9 | Pythia | F.4 protected | 0.0211 | 0.0131 | -0.0079 +/- 0.0013 | 0.0015 |
+| 0.9 | Herwig | all layers pruned | 0.1081 | 0.2765 | +0.1684 +/- 0.0650 | 0.0487 |
+| 0.9 | Herwig | F.4 protected | 0.0033 | 0.0134 | +0.0102 +/- 0.0012 | 0.0004 |
+
+Change in the gap from protecting F.4 (paired by split):
+
+| Sparsity | Test | Change +/- SE | p | Gap before to after |
+|---|---|---|---|---|
+| 0.8 | Pythia | -0.0278 +/- 0.0061 | 0.0060 | +0.0213 to -0.0064 |
+| 0.8 | Herwig | -0.0228 +/- 0.0034 | 0.0011 | +0.0248 to +0.0020 |
+| 0.9 | Pythia | -0.1751 +/- 0.0767 | 0.0713 | +0.1672 to -0.0079 |
+| 0.9 | Herwig | -0.1583 +/- 0.0649 | 0.0588 | +0.1684 to +0.0102 |
