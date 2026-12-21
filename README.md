@@ -48,7 +48,7 @@ python step13_dead_layer_check.py     # structure of the pruned networks (no dat
 python step14_output_layer_test.py    # is the output layer the cause? (exploratory)
 ```
 
-Steps 4, 6 and 8 save trained models to `models/`, which later steps load. Back this folder up if your runtime resets. Approximate runtimes: [fill in from your runs].
+Steps 4, 6 and 8 save trained models to `models/`, which later steps load. Back this folder up if your runtime resets. 
 
 Files: `common.py` (data loading and features), `pfn_lib.py` (model, training, pruning, quantisation, calibration).
 
@@ -74,4 +74,4 @@ Pruning followed by fine-tuning, ParticleNet, a size-matched model trained from 
 
 ## Citation and license
 
-Abhiraaj Baishya, 2026. Code released under the MIT License (see `LICENSE`). If archived on Zenodo, cite: [DOI].
+Abhiraaj Baishya, 2026. Code released under the MIT License (see `LICENSE`). 
